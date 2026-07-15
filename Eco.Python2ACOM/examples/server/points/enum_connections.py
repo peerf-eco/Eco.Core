@@ -28,7 +28,7 @@ class EcoBinarySearchEnumConnections:
     """Snapshot enumerator over a sink list, addressed by `IEcoEnumConnections`."""
 
     system: Ptr[IEcoSystem1]
-    sink_list: Ptr[IEcoList1]
+    sinks: Ptr[IEcoList1]
     index: UInt32
 
     def __eco_new__(self, system: Ptr[IEcoUnknown], source: Ptr[IEcoList1]) -> Int16:
@@ -43,7 +43,7 @@ class EcoBinarySearchEnumConnections:
             0 on success, error code otherwise.
         """
         self.system = Ptr[IEcoSystem1]()
-        self.sink_list = Ptr[IEcoList1]()
+        self.sinks = Ptr[IEcoList1]()
         self.index = 0
         if not bool(system) or not bool(source):
             return EcoErrorCode.POINTER
@@ -54,9 +54,9 @@ class EcoBinarySearchEnumConnections:
             return EcoErrorCode.NOSYSTEM
         self.system = cast(system_ptr, Ptr[IEcoSystem1])
 
-        self.sink_list = Ptr[IEcoList1]()
-        result = AcquireList(self.system, pointer(self.sink_list))
-        if result != 0 or not bool(self.sink_list):
+        self.sinks = Ptr[IEcoList1]()
+        result = AcquireList(self.system, pointer(self.sinks))
+        if result != 0 or not bool(self.sinks):
             return result
 
         for idx in range(source.obj.Count()):
@@ -69,21 +69,21 @@ class EcoBinarySearchEnumConnections:
             data.cookie = slot.obj.cookie
             data.ptr.obj.AddRef()
             ALIVE[addressof(data)] = data
-            self.sink_list.obj.Add(pointer(data, Void))
+            self.sinks.obj.Add(pointer(data, Void))
 
         return EcoErrorCode.SUCCESS
 
     def __eco_del__(self) -> Void:
         """Cleanup phase — release every copied sink and drop the cached references."""
-        if bool(self.sink_list):
-            for idx in range(self.sink_list.obj.Count()):
-                slot_ptr = self.sink_list.obj.Item(idx)
+        if bool(self.sinks):
+            for idx in range(self.sinks.obj.Count()):
+                slot_ptr = self.sinks.obj.Item(idx)
                 if bool(slot_ptr):
                     slot = cast(slot_ptr, Ptr[EcoConnectionData])
                     slot.obj.ptr.obj.Release()
                     ALIVE.pop(slot_ptr.value, None)
-            self.sink_list.obj.Clear()
-            self.sink_list.obj.Release()
+            self.sinks.obj.Clear()
+            self.sinks.obj.Release()
 
         self.index = 0
         if bool(self.system):
@@ -109,8 +109,8 @@ class EcoBinarySearchEnumConnections:
                 return EcoErrorCode.POINTER
 
             actual = 0
-            while self.index < self.sink_list.obj.Count() and actual < count:
-                slot_ptr = self.sink_list.obj.Item(self.index)
+            while self.index < self.sinks.obj.Count() and actual < count:
+                slot_ptr = self.sinks.obj.Item(self.index)
                 if not bool(slot_ptr):
                     break
                 slot = cast(slot_ptr, Ptr[EcoConnectionData])
@@ -135,7 +135,7 @@ class EcoBinarySearchEnumConnections:
                 cursor hit the end of the list early.
             """
             actual = 0
-            while self.index < self.sink_list.obj.Count() and actual < count:
+            while self.index < self.sinks.obj.Count() and actual < count:
                 actual += 1
                 self.index += 1
 
@@ -163,7 +163,7 @@ class EcoBinarySearchEnumConnections:
                 return EcoErrorCode.POINTER
 
             new_enum = EcoBinarySearchEnumConnections()
-            result = new_enum.__eco_new__(cast(self.system, Ptr[IEcoUnknown]), self.sink_list)
+            result = new_enum.__eco_new__(cast(self.system, Ptr[IEcoUnknown]), self.sinks)
             if result != 0:
                 return result
             ALIVE[addressof(new_enum)] = new_enum
