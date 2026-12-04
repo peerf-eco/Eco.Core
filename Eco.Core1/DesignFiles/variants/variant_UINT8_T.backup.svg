@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:svg="http://www.w3.org/2000/svg"
+     viewBox="0 0 1240 2030"
+     width="100%"
+     height="100%">
+  <style>
+    .title { font-family: 'Segoe UI', Helvetica, sans-serif; font-size: 28px; font-weight: bold; fill: #000000; }
+    .subtitle { font-family: 'Segoe UI', Helvetica, sans-serif; font-size: 12px; fill: #444444; font-style: italic; }
+    .section { font-family: 'Segoe UI', Helvetica, sans-serif; font-size: 22px; font-weight: bold; fill: #222222; }
+    .row-title { font-family: 'Segoe UI', Helvetica, sans-serif; font-size: 18px; font-weight: bold; fill: #111111; }
+    .row-sub { font-family: 'Segoe UI', Helvetica, sans-serif; font-size: 14px; fill: #666666; }
+    .note { font-family: 'Segoe UI', Helvetica, sans-serif; font-size: 12px; fill: #222222; }
+    .hexb { font-family: 'Consolas', 'Courier New', monospace; font-size: 24px; font-weight: bold; fill: #111111; }
+    .hexs { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; fill: #111111; }
+    .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 10.5px; fill: #222222; }
+    .mono-sm { font-family: 'Consolas', 'Courier New', monospace; font-size: 9.5px; fill: #222222; }
+    .badge { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; fill: #FFFFFF; }
+    .flabel { font-family: 'Segoe UI', Helvetica, sans-serif; font-size: 12px; font-weight: bold; }
+    .tiny { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; }
+    .bitval { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; font-weight: bold; }
+  </style>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g transform="translate(40, 45)">
+    <text x="0" y="0" class="title">Архитектура Variant: ECO_VARIANT_1_UINT8_T — память и модификаторы</text>
+    <text x="0" y="20" class="subtitle">A4 · 16 байт: type u16 | meta u8 | align u8 | id u32 | value (union 8 B); модификаторы — старшие биты type</text>
+    <text x="0" y="37" class="subtitle">inline ≤ 8 Б; BYREF — ссылка на блок арены; ARRAY — дескриптор EcoTensor; PREFIX — payload за variant; PREFIX | BYREF — блок с интрузивными метаданными</text>
+  </g>
+  <rect x="40" y="100" width="1160" height="300" fill="#FAFAFA" stroke="#BBBBBB" stroke-width="1.5" rx="6" stroke-dasharray="6, 4"/>
+  <text x="55" y="123" class="section">1. РАСКЛАДКА ECO_VARIANT_V1_T — 16 БАЙТ (little-endian, пример BYREF | OWNED)</text>
+  <rect x="80" y="145" width="64" height="44" fill="#EFEFEF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="112" y="173" class="hexb" text-anchor="middle">02</text>
+  <text x="112" y="140" class="tiny" text-anchor="middle" fill="#666666">0x00</text>
+  <rect x="148" y="145" width="64" height="44" fill="#C9C9C9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="180" y="173" class="hexb" text-anchor="middle">41</text>
+  <text x="180" y="140" class="tiny" text-anchor="middle" fill="#666666">0x01</text>
+  <rect x="216" y="145" width="64" height="44" fill="#E4E4E4" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="248" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="248" y="140" class="tiny" text-anchor="middle" fill="#666666">0x02</text>
+  <rect x="284" y="145" width="64" height="44" fill="#F7F7F7" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="316" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="316" y="140" class="tiny" text-anchor="middle" fill="#666666">0x03</text>
+  <rect x="352" y="145" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="384" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="384" y="140" class="tiny" text-anchor="middle" fill="#666666">0x04</text>
+  <rect x="420" y="145" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="452" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="452" y="140" class="tiny" text-anchor="middle" fill="#666666">0x05</text>
+  <rect x="488" y="145" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="520" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="520" y="140" class="tiny" text-anchor="middle" fill="#666666">0x06</text>
+  <rect x="556" y="145" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="588" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="588" y="140" class="tiny" text-anchor="middle" fill="#666666">0x07</text>
+  <rect x="624" y="145" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="656" y="173" class="hexb" text-anchor="middle">10</text>
+  <text x="656" y="140" class="tiny" text-anchor="middle" fill="#666666">0x08</text>
+  <rect x="692" y="145" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="724" y="173" class="hexb" text-anchor="middle">40</text>
+  <text x="724" y="140" class="tiny" text-anchor="middle" fill="#666666">0x09</text>
+  <rect x="760" y="145" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="792" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="792" y="140" class="tiny" text-anchor="middle" fill="#666666">0x0A</text>
+  <rect x="828" y="145" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="860" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="860" y="140" class="tiny" text-anchor="middle" fill="#666666">0x0B</text>
+  <rect x="896" y="145" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="928" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="928" y="140" class="tiny" text-anchor="middle" fill="#666666">0x0C</text>
+  <rect x="964" y="145" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="996" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="996" y="140" class="tiny" text-anchor="middle" fill="#666666">0x0D</text>
+  <rect x="1032" y="145" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1064" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="1064" y="140" class="tiny" text-anchor="middle" fill="#666666">0x0E</text>
+  <rect x="1100" y="145" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1132" y="173" class="hexb" text-anchor="middle">00</text>
+  <text x="1132" y="140" class="tiny" text-anchor="middle" fill="#666666">0x0F</text>
+  <line x1="212" y1="141" x2="212" y2="193" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="280" y1="141" x2="280" y2="193" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="348" y1="141" x2="348" y2="193" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="620" y1="141" x2="620" y2="193" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="80" y1="197" x2="212" y2="197" stroke="#777777" stroke-width="2"/>
+  <line x1="216" y1="197" x2="280" y2="197" stroke="#999999" stroke-width="2"/>
+  <line x1="284" y1="197" x2="348" y2="197" stroke="#BBBBBB" stroke-width="2"/>
+  <line x1="352" y1="197" x2="616" y2="197" stroke="#666666" stroke-width="2"/>
+  <line x1="624" y1="197" x2="1168" y2="197" stroke="#888888" stroke-width="2"/>
+  <text x="146" y="213" class="flabel" text-anchor="middle" fill="#444444">type u16</text>
+  <text x="248" y="213" class="flabel" text-anchor="middle" fill="#666666">meta</text>
+  <text x="316" y="213" class="flabel" text-anchor="middle" fill="#888888">align</text>
+  <text x="484" y="213" class="flabel" text-anchor="middle" fill="#333333">id u32</text>
+  <text x="896" y="213" class="flabel" text-anchor="middle" fill="#555555">value — union 8 B</text>
+  <text x="80" y="230" class="tiny" fill="#777777">value: u64 | i64 | f64 | link | u32[2] | u16[4] | u8[8] | f32[2]</text>
+  <text x="80" y="254" class="mono">type = 0x4102  →  base = 0x02 (UINT8_T) @ 0x00,  flags = 0x41 (BYREF | OWNED) @ 0x01</text>
+  <rect x="80" y="276" width="58" height="30" fill="#FFFFFF" stroke="#777777" stroke-width="1.0" rx="3"/>
+  <text x="109" y="296" class="bitval" text-anchor="middle" fill="#999999">0</text>
+  <text x="109" y="270" class="tiny" text-anchor="middle" fill="#555555">0x80</text>
+  <text x="109" y="322" class="tiny" text-anchor="middle" fill="#333333">PREFIX</text>
+  <rect x="144" y="276" width="58" height="30" fill="#1A1A1A" stroke="#777777" stroke-width="1.0" rx="3"/>
+  <text x="173" y="296" class="bitval" text-anchor="middle" fill="#FFFFFF">1</text>
+  <text x="173" y="270" class="tiny" text-anchor="middle" fill="#555555">0x40</text>
+  <text x="173" y="322" class="tiny" text-anchor="middle" fill="#333333">BYREF</text>
+  <rect x="208" y="276" width="58" height="30" fill="#FFFFFF" stroke="#777777" stroke-width="1.0" rx="3"/>
+  <text x="237" y="296" class="bitval" text-anchor="middle" fill="#999999">0</text>
+  <text x="237" y="270" class="tiny" text-anchor="middle" fill="#555555">0x20</text>
+  <text x="237" y="322" class="tiny" text-anchor="middle" fill="#333333">ARRAY</text>
+  <rect x="272" y="276" width="58" height="30" fill="#FFFFFF" stroke="#777777" stroke-width="1.0" rx="3"/>
+  <text x="301" y="296" class="bitval" text-anchor="middle" fill="#999999">0</text>
+  <text x="301" y="270" class="tiny" text-anchor="middle" fill="#555555">0x10</text>
+  <text x="301" y="322" class="tiny" text-anchor="middle" fill="#333333">NOTNULL</text>
+  <rect x="336" y="276" width="58" height="30" fill="#FFFFFF" stroke="#777777" stroke-width="1.0" rx="3"/>
+  <text x="365" y="296" class="bitval" text-anchor="middle" fill="#999999">0</text>
+  <text x="365" y="270" class="tiny" text-anchor="middle" fill="#555555">0x08</text>
+  <text x="365" y="322" class="tiny" text-anchor="middle" fill="#333333">EXTERNAL</text>
+  <rect x="400" y="276" width="58" height="30" fill="#FFFFFF" stroke="#777777" stroke-width="1.0" rx="3"/>
+  <text x="429" y="296" class="bitval" text-anchor="middle" fill="#999999">0</text>
+  <text x="429" y="270" class="tiny" text-anchor="middle" fill="#555555">0x04</text>
+  <text x="429" y="322" class="tiny" text-anchor="middle" fill="#333333">IMMUTABLE</text>
+  <rect x="464" y="276" width="58" height="30" fill="#FFFFFF" stroke="#777777" stroke-width="1.0" rx="3"/>
+  <text x="493" y="296" class="bitval" text-anchor="middle" fill="#999999">0</text>
+  <text x="493" y="270" class="tiny" text-anchor="middle" fill="#555555">0x02</text>
+  <text x="493" y="322" class="tiny" text-anchor="middle" fill="#333333">WEAK</text>
+  <rect x="528" y="276" width="58" height="30" fill="#1A1A1A" stroke="#777777" stroke-width="1.0" rx="3"/>
+  <text x="557" y="296" class="bitval" text-anchor="middle" fill="#FFFFFF">1</text>
+  <text x="557" y="270" class="tiny" text-anchor="middle" fill="#555555">0x01</text>
+  <text x="557" y="322" class="tiny" text-anchor="middle" fill="#333333">OWNED</text>
+  <text x="80" y="338" class="tiny" fill="#888888">* OWNED / WEAK / IMMUTABLE / EXTERNAL / NOTNULL — свободные биты 8–12 (предложение)</text>
+  <text x="80" y="354" class="tiny" fill="#555555">base = type &amp; 0x00FF;  flags = type &gt;&gt; 8;  модификаторы — старшие биты type (COM-схема)</text>
+  <rect x="40" y="420" width="1160" height="1610" fill="#FAFAFA" stroke="#BBBBBB" stroke-width="1.5" rx="6" stroke-dasharray="6, 4"/>
+  <text x="55" y="443" class="section">2. ВАРИАЦИИ UINT8_T: один и тот же тип, разные модификаторы</text>
+  <rect x="56" y="460" width="1128" height="220" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1.0" rx="4"/>
+  <text x="72" y="482" class="row-title">1. INLINE</text>
+  <text x="160" y="482" class="row-sub">без модификаторов</text>
+  <rect x="80" y="490" width="132" height="20" fill="#1A1A1A" rx="3"/>
+  <text x="90" y="504" class="badge">type = 0x0002</text>
+  <text x="230" y="504" class="row-sub">flags 0x00 = —</text>
+  <text x="80" y="530" class="row-title" fill="#555555">0x004000:</text>
+  <rect x="80" y="544" width="64" height="44" fill="#EFEFEF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="112" y="572" class="hexb" text-anchor="middle">02</text>
+  <text x="112" y="540" class="tiny" text-anchor="middle" fill="#777777">0x00</text>
+  <rect x="148" y="544" width="64" height="44" fill="#C9C9C9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="180" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="180" y="540" class="tiny" text-anchor="middle" fill="#777777">0x01</text>
+  <rect x="216" y="544" width="64" height="44" fill="#E4E4E4" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="248" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="248" y="540" class="tiny" text-anchor="middle" fill="#777777">0x02</text>
+  <rect x="284" y="544" width="64" height="44" fill="#F7F7F7" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="316" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="316" y="540" class="tiny" text-anchor="middle" fill="#777777">0x03</text>
+  <rect x="352" y="544" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="384" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="384" y="540" class="tiny" text-anchor="middle" fill="#777777">0x04</text>
+  <rect x="420" y="544" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="452" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="452" y="540" class="tiny" text-anchor="middle" fill="#777777">0x05</text>
+  <rect x="488" y="544" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="520" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="520" y="540" class="tiny" text-anchor="middle" fill="#777777">0x06</text>
+  <rect x="556" y="544" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="588" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="588" y="540" class="tiny" text-anchor="middle" fill="#777777">0x07</text>
+  <rect x="624" y="544" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="656" y="572" class="hexb" text-anchor="middle">FF</text>
+  <text x="656" y="540" class="tiny" text-anchor="middle" fill="#777777">0x08</text>
+  <rect x="692" y="544" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="724" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="724" y="540" class="tiny" text-anchor="middle" fill="#777777">0x09</text>
+  <rect x="760" y="544" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="792" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="792" y="540" class="tiny" text-anchor="middle" fill="#777777">0x0A</text>
+  <rect x="828" y="544" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="860" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="860" y="540" class="tiny" text-anchor="middle" fill="#777777">0x0B</text>
+  <rect x="896" y="544" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="928" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="928" y="540" class="tiny" text-anchor="middle" fill="#777777">0x0C</text>
+  <rect x="964" y="544" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="996" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="996" y="540" class="tiny" text-anchor="middle" fill="#777777">0x0D</text>
+  <rect x="1032" y="544" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1064" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="1064" y="540" class="tiny" text-anchor="middle" fill="#777777">0x0E</text>
+  <rect x="1100" y="544" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1132" y="572" class="hexb" text-anchor="middle">00</text>
+  <text x="1132" y="540" class="tiny" text-anchor="middle" fill="#777777">0x0F</text>
+  <text x="80" y="604" class="note">value.u8 = 0xFF</text>
+  <text x="80" y="617" class="note">данные внутри variant, 16 Б</text>
+  <rect x="56" y="684" width="1128" height="220" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1.0" rx="4"/>
+  <text x="72" y="706" class="row-title">2. BYREF</text>
+  <text x="150" y="706" class="row-sub">ссылка на блок арены</text>
+  <rect x="80" y="714" width="132" height="20" fill="#1A1A1A" rx="3"/>
+  <text x="90" y="728" class="badge">type = 0x4002</text>
+  <text x="230" y="728" class="row-sub">flags 0x40 = BYREF</text>
+  <text x="80" y="754" class="row-title" fill="#555555">0x004010:</text>
+  <rect x="80" y="768" width="64" height="44" fill="#EFEFEF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="112" y="796" class="hexb" text-anchor="middle">02</text>
+  <text x="112" y="764" class="tiny" text-anchor="middle" fill="#777777">0x00</text>
+  <rect x="148" y="768" width="64" height="44" fill="#C9C9C9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="180" y="796" class="hexb" text-anchor="middle">40</text>
+  <text x="180" y="764" class="tiny" text-anchor="middle" fill="#777777">0x01</text>
+  <rect x="216" y="768" width="64" height="44" fill="#E4E4E4" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="248" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="248" y="764" class="tiny" text-anchor="middle" fill="#777777">0x02</text>
+  <rect x="284" y="768" width="64" height="44" fill="#F7F7F7" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="316" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="316" y="764" class="tiny" text-anchor="middle" fill="#777777">0x03</text>
+  <rect x="352" y="768" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="384" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="384" y="764" class="tiny" text-anchor="middle" fill="#777777">0x04</text>
+  <rect x="420" y="768" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="452" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="452" y="764" class="tiny" text-anchor="middle" fill="#777777">0x05</text>
+  <rect x="488" y="768" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="520" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="520" y="764" class="tiny" text-anchor="middle" fill="#777777">0x06</text>
+  <rect x="556" y="768" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="588" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="588" y="764" class="tiny" text-anchor="middle" fill="#777777">0x07</text>
+  <rect x="624" y="768" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="656" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="656" y="764" class="tiny" text-anchor="middle" fill="#777777">0x08</text>
+  <rect x="692" y="768" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="724" y="796" class="hexb" text-anchor="middle">41</text>
+  <text x="724" y="764" class="tiny" text-anchor="middle" fill="#777777">0x09</text>
+  <rect x="760" y="768" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="792" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="792" y="764" class="tiny" text-anchor="middle" fill="#777777">0x0A</text>
+  <rect x="828" y="768" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="860" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="860" y="764" class="tiny" text-anchor="middle" fill="#777777">0x0B</text>
+  <rect x="896" y="768" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="928" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="928" y="764" class="tiny" text-anchor="middle" fill="#777777">0x0C</text>
+  <rect x="964" y="768" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="996" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="996" y="764" class="tiny" text-anchor="middle" fill="#777777">0x0D</text>
+  <rect x="1032" y="768" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1064" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="1064" y="764" class="tiny" text-anchor="middle" fill="#777777">0x0E</text>
+  <rect x="1100" y="768" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1132" y="796" class="hexb" text-anchor="middle">00</text>
+  <text x="1132" y="764" class="tiny" text-anchor="middle" fill="#777777">0x0F</text>
+  <text x="80" y="828" class="note">value.link → 0x004100</text>
+  <text x="80" y="841" class="note">блок в арене, 1 байт со значением FF по адресу 0x004100</text>
+  <text x="80" y="868" class="row-title" fill="#333333">0x004100:</text>
+  <rect x="80" y="872" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="94" y="888" class="hexs" text-anchor="middle">FF</text>
+  <rect x="56" y="908" width="1128" height="260" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1.0" rx="4"/>
+  <text x="72" y="930" class="row-title">3. PREFIX | BYREF | OWNED</text>
+  <text x="310" y="930" class="row-sub">владеет блоком</text>
+  <rect x="80" y="938" width="132" height="20" fill="#1A1A1A" rx="3"/>
+  <text x="90" y="952" class="badge">type = 0xC102</text>
+  <text x="230" y="952" class="row-sub">flags 0xC1 = PREFIX | BYREF | OWNED</text>
+  <text x="80" y="978" class="row-title" fill="#555555">0x004020:</text>
+  <rect x="80" y="992" width="64" height="44" fill="#EFEFEF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="112" y="1020" class="hexb" text-anchor="middle">02</text>
+  <text x="112" y="988" class="tiny" text-anchor="middle" fill="#777777">0x00</text>
+  <rect x="148" y="992" width="64" height="44" fill="#C9C9C9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="180" y="1020" class="hexb" text-anchor="middle">C1</text>
+  <text x="180" y="988" class="tiny" text-anchor="middle" fill="#777777">0x01</text>
+  <rect x="216" y="992" width="64" height="44" fill="#E4E4E4" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="248" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="248" y="988" class="tiny" text-anchor="middle" fill="#777777">0x02</text>
+  <rect x="284" y="992" width="64" height="44" fill="#F7F7F7" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="316" y="1020" class="hexb" text-anchor="middle">04</text>
+  <text x="316" y="988" class="tiny" text-anchor="middle" fill="#777777">0x03</text>
+  <rect x="352" y="992" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="384" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="384" y="988" class="tiny" text-anchor="middle" fill="#777777">0x04</text>
+  <rect x="420" y="992" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="452" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="452" y="988" class="tiny" text-anchor="middle" fill="#777777">0x05</text>
+  <rect x="488" y="992" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="520" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="520" y="988" class="tiny" text-anchor="middle" fill="#777777">0x06</text>
+  <rect x="556" y="992" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="588" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="588" y="988" class="tiny" text-anchor="middle" fill="#777777">0x07</text>
+  <rect x="624" y="992" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="656" y="1020" class="hexb" text-anchor="middle">10</text>
+  <text x="656" y="988" class="tiny" text-anchor="middle" fill="#777777">0x08</text>
+  <rect x="692" y="992" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="724" y="1020" class="hexb" text-anchor="middle">41</text>
+  <text x="724" y="988" class="tiny" text-anchor="middle" fill="#777777">0x09</text>
+  <rect x="760" y="992" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="792" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="792" y="988" class="tiny" text-anchor="middle" fill="#777777">0x0A</text>
+  <rect x="828" y="992" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="860" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="860" y="988" class="tiny" text-anchor="middle" fill="#777777">0x0B</text>
+  <rect x="896" y="992" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="928" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="928" y="988" class="tiny" text-anchor="middle" fill="#777777">0x0C</text>
+  <rect x="964" y="992" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="996" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="996" y="988" class="tiny" text-anchor="middle" fill="#777777">0x0D</text>
+  <rect x="1032" y="992" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1064" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="1064" y="988" class="tiny" text-anchor="middle" fill="#777777">0x0E</text>
+  <rect x="1100" y="992" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1132" y="1020" class="hexb" text-anchor="middle">00</text>
+  <text x="1132" y="988" class="tiny" text-anchor="middle" fill="#777777">0x0F</text>
+  <text x="80" y="1052" class="note">value.link → 0x004110</text>
+  <text x="80" y="1065" class="note">префикс 16 Б по адресу 0x004100, выравнивание 16 Б</text>
+  <text x="80" y="1082" class="row-title" fill="#333333">0x004100:</text>
+  <rect x="80" y="1086" width="480" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="320" y="1104" class="hexs" text-anchor="middle">префикс ноды/строки (16 Б)</text>
+  <text x="80" y="1126" class="row-title" fill="#333333">0x004110:</text>
+  <rect x="80" y="1130" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="94" y="1146" class="hexs" text-anchor="middle">FF</text>
+  <rect x="56" y="1172" width="1128" height="300" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1.0" rx="4"/>
+  <text x="72" y="1194" class="row-title">4. ARRAY | BYREF</text>
+  <text x="230" y="1194" class="row-sub">данные упакованы в EcoTensor</text>
+  <rect x="80" y="1202" width="132" height="20" fill="#1A1A1A" rx="3"/>
+  <text x="90" y="1216" class="badge">type = 0x6002</text>
+  <text x="230" y="1216" class="row-sub">flags 0x60 = ARRAY | BYREF</text>
+  <text x="80" y="1242" class="row-title" fill="#555555">0x004030:</text>
+  <rect x="80" y="1256" width="64" height="44" fill="#EFEFEF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="112" y="1284" class="hexb" text-anchor="middle">02</text>
+  <text x="112" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x00</text>
+  <rect x="148" y="1256" width="64" height="44" fill="#C9C9C9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="180" y="1284" class="hexb" text-anchor="middle">60</text>
+  <text x="180" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x01</text>
+  <rect x="216" y="1256" width="64" height="44" fill="#E4E4E4" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="248" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="248" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x02</text>
+  <rect x="284" y="1256" width="64" height="44" fill="#F7F7F7" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="316" y="1284" class="hexb" text-anchor="middle">05</text>
+  <text x="316" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x03</text>
+  <rect x="352" y="1256" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="384" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="384" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x04</text>
+  <rect x="420" y="1256" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="452" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="452" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x05</text>
+  <rect x="488" y="1256" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="520" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="520" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x06</text>
+  <rect x="556" y="1256" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="588" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="588" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x07</text>
+  <rect x="624" y="1256" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="656" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="656" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x08</text>
+  <rect x="692" y="1256" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="724" y="1284" class="hexb" text-anchor="middle">42</text>
+  <text x="724" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x09</text>
+  <rect x="760" y="1256" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="792" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="792" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x0A</text>
+  <rect x="828" y="1256" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="860" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="860" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x0B</text>
+  <rect x="896" y="1256" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="928" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="928" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x0C</text>
+  <rect x="964" y="1256" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="996" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="996" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x0D</text>
+  <rect x="1032" y="1256" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1064" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="1064" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x0E</text>
+  <rect x="1100" y="1256" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1132" y="1284" class="hexb" text-anchor="middle">00</text>
+  <text x="1132" y="1252" class="tiny" text-anchor="middle" fill="#777777">0x0F</text>
+  <text x="80" y="1316" class="note">value.link → дескриптор 0x004200</text>
+  <text x="80" y="1329" class="note">TENSOR: dtype=UINT8, count=4</text>
+  <text x="80" y="1396" class="row-title" fill="#333333">0x004300:</text>
+  <rect x="80" y="1480" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="94" y="1496" class="hexs" text-anchor="middle">01</text>
+  <rect x="110" y="1480" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="124" y="1496" class="hexs" text-anchor="middle">02</text>
+  <rect x="140" y="1480" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="154" y="1496" class="hexs" text-anchor="middle">03</text>
+  <rect x="170" y="1480" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="184" y="1496" class="hexs" text-anchor="middle">04</text>
+    <rect x="56" y="1476" width="1128" height="260" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1.0" rx="4"/>
+  <text x="72" y="1498" class="row-title">5. PREFIX</text>
+  <text x="230" y="1498" class="row-sub">payload сразу за variant</text>
+  <rect x="80" y="1506" width="132" height="20" fill="#1A1A1A" rx="3"/>
+  <text x="90" y="1520" class="badge">type = 0x8002</text>
+  <text x="230" y="1520" class="row-sub">flags 0x80 = PREFIX</text>
+  <text x="80" y="1546" class="row-title" fill="#555555">0x004040</text>
+  <rect x="80" y="1560" width="64" height="44" fill="#EFEFEF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="112" y="1588" class="hexb" text-anchor="middle">02</text>
+  <text x="112" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x00</text>
+  <rect x="148" y="1560" width="64" height="44" fill="#C9C9C9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="180" y="1588" class="hexb" text-anchor="middle">80</text>
+  <text x="180" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x01</text>
+  <rect x="216" y="1560" width="64" height="44" fill="#E4E4E4" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="248" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="248" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x02</text>
+  <rect x="284" y="1560" width="64" height="44" fill="#F7F7F7" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="316" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="316" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x03</text>
+  <rect x="352" y="1560" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="384" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="384" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x04</text>
+  <rect x="420" y="1560" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="452" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="452" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x05</text>
+  <rect x="488" y="1560" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="520" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="520" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x06</text>
+  <rect x="556" y="1560" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="588" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="588" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x07</text>
+  <rect x="624" y="1560" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="656" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="656" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x08</text>
+  <rect x="692" y="1560" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="724" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="724" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x09</text>
+  <rect x="760" y="1560" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="792" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="792" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x0A</text>
+  <rect x="828" y="1560" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="860" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="860" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x0B</text>
+  <rect x="896" y="1560" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="928" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="928" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x0C</text>
+  <rect x="964" y="1560" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="996" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="996" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x0D</text>
+  <rect x="1032" y="1560" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1064" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="1064" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x0E</text>
+  <rect x="1100" y="1560" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1132" y="1588" class="hexb" text-anchor="middle">00</text>
+  <text x="1132" y="1556" class="tiny" text-anchor="middle" fill="#777777">0x0F</text>
+  <text x="80" y="1620" class="note">payload: variant + 0x10 = 0x004050</text>
+  <text x="80" y="1633" class="note">value не используется</text>
+  <text x="80" y="1700" class="row-title" fill="#333333">0x004050:</text>
+  <rect x="80" y="1704" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="94" y="1720" class="hexs" text-anchor="middle">FF</text>
+  <rect x="56" y="1740" width="1128" height="220" fill="#FFFFFF" stroke="#DDDDDD" stroke-width="1.0" rx="4"/>
+  <text x="72" y="1762" class="row-title">6. PREFIX | BYREF</text>
+  <text x="230" y="1762" class="row-sub">ссылка на блок с интрузивными метаданными</text>
+  <rect x="80" y="1770" width="132" height="20" fill="#1A1A1A" rx="3"/>
+  <text x="90" y="1784" class="badge">type = 0xC002</text>
+  <text x="230" y="1784" class="row-sub">flags 0xC0 = PREFIX | BYREF</text>
+  <text x="80" y="1810" class="row-title" fill="#555555">0x004060</text>
+  <rect x="80" y="1824" width="64" height="44" fill="#EFEFEF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="112" y="1852" class="hexb" text-anchor="middle">02</text>
+  <text x="112" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x00</text>
+  <rect x="148" y="1824" width="64" height="44" fill="#C9C9C9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="180" y="1852" class="hexb" text-anchor="middle">C0</text>
+  <text x="180" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x01</text>
+  <rect x="216" y="1824" width="64" height="44" fill="#E4E4E4" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="248" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="248" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x02</text>
+  <rect x="284" y="1824" width="64" height="44" fill="#F7F7F7" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="316" y="1852" class="hexb" text-anchor="middle">04</text>
+  <text x="316" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x03</text>
+  <rect x="352" y="1824" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="384" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="384" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x04</text>
+  <rect x="420" y="1824" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="452" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="452" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x05</text>
+  <rect x="488" y="1824" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="520" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="520" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x06</text>
+  <rect x="556" y="1824" width="64" height="44" fill="#D9D9D9" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="588" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="588" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x07</text>
+  <rect x="624" y="1824" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="656" y="1852" class="hexb" text-anchor="middle">20</text>
+  <text x="656" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x08</text>
+  <rect x="692" y="1824" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="724" y="1852" class="hexb" text-anchor="middle">41</text>
+  <text x="724" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x09</text>
+  <rect x="760" y="1824" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="792" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="792" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x0A</text>
+  <rect x="828" y="1824" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="860" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="860" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x0B</text>
+  <rect x="896" y="1824" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="928" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="928" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x0C</text>
+  <rect x="964" y="1824" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="996" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="996" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x0D</text>
+  <rect x="1032" y="1824" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1064" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="1064" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x0E</text>
+  <rect x="1100" y="1824" width="64" height="44" fill="#CFCFCF" stroke="#B0B0B0" stroke-width="1.0" rx="3"/>
+  <text x="1132" y="1852" class="hexb" text-anchor="middle">00</text>
+  <text x="1132" y="1820" class="tiny" text-anchor="middle" fill="#777777">0x0F</text>
+  <text x="80" y="1884" class="note">value.link → 0x004130</text>
+  <text x="80" y="1897" class="note">PREFIX: блок с интрузивными метаданными</text>
+  <text x="80" y="1910" class="note">Младший = 02, Старший = C0</text>
+  <text x="80" y="1924" class="row-title" fill="#333333">0x004130:</text>
+  <rect x="80" y="1928" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="94" y="1944" class="hexs" text-anchor="middle">01</text>
+  <rect x="110" y="1928" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="124" y="1944" class="hexs" text-anchor="middle">00</text>
+  <rect x="140" y="1928" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="154" y="1944" class="hexs" text-anchor="middle">00</text>
+  <rect x="170" y="1928" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="184" y="1944" class="hexs" text-anchor="middle">00</text>
+  <rect x="200" y="1928" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="214" y="1944" class="hexs" text-anchor="middle">01</text>
+  <rect x="230" y="1928" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="244" y="1944" class="hexs" text-anchor="middle">00</text>
+  <rect x="260" y="1928" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="274" y="1944" class="hexs" text-anchor="middle">00</text>
+  <rect x="290" y="1928" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="304" y="1944" class="hexs" text-anchor="middle">00</text>
+  <rect x="320" y="1928" width="28" height="26" fill="#E9E9E9" stroke="#999999" stroke-width="1.0" rx="2"/>
+  <text x="334" y="1944" class="hexs" text-anchor="middle">FF</text>
+  <text x="56" y="1984" class="tiny" fill="#444444">inline ≤ 8 Б · BYREF — блок арены · OWNED — Release освобождает · EXTERNAL — free запрещён · ARRAY — EcoTensor · PREFIX — payload за variant · flags = type &gt;&gt; 8</text>
+</svg>

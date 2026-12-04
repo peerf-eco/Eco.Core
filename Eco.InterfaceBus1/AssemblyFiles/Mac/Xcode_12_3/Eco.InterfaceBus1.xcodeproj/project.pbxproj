@@ -1,0 +1,497 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		011D63CA268F2817007C4268 /* IEcoInterfaceBus1FileExt.h in Headers */ = {isa = PBXBuildFile; fileRef = 011D63C8268F2817007C4268 /* IEcoInterfaceBus1FileExt.h */; };
+		011D63CB268F2817007C4268 /* IEcoInterfaceBus1MemExt.h in Headers */ = {isa = PBXBuildFile; fileRef = 011D63C9268F2817007C4268 /* IEcoInterfaceBus1MemExt.h */; };
+		01B910352C5A317400D56D81 /* CEcoInterfaceBus1.h in Headers */ = {isa = PBXBuildFile; fileRef = 01E12D97258A467700C9E6A0 /* CEcoInterfaceBus1.h */; };
+		01B910362C5A317400D56D81 /* CEcoInterfaceBus1Factory.h in Headers */ = {isa = PBXBuildFile; fileRef = 01E12D98258A467700C9E6A0 /* CEcoInterfaceBus1Factory.h */; };
+		01B910372C5A317400D56D81 /* IEcoInterfaceBus1FileExt.h in Headers */ = {isa = PBXBuildFile; fileRef = 011D63C8268F2817007C4268 /* IEcoInterfaceBus1FileExt.h */; };
+		01B910382C5A317400D56D81 /* IEcoInterfaceBus1MemExt.h in Headers */ = {isa = PBXBuildFile; fileRef = 011D63C9268F2817007C4268 /* IEcoInterfaceBus1MemExt.h */; };
+		01B910392C5A317400D56D81 /* IdEcoInterfaceBus1.h in Headers */ = {isa = PBXBuildFile; fileRef = 01E12D9E258A469A00C9E6A0 /* IdEcoInterfaceBus1.h */; };
+		01B9103A2C5A317400D56D81 /* IEcoInterfaceBus1.h in Headers */ = {isa = PBXBuildFile; fileRef = 01E12D9D258A469A00C9E6A0 /* IEcoInterfaceBus1.h */; };
+		01B9103B2C5A318700D56D81 /* CEcoInterfaceBus1.c in Sources */ = {isa = PBXBuildFile; fileRef = 01E12DA3258A46B500C9E6A0 /* CEcoInterfaceBus1.c */; };
+		01B9103C2C5A318700D56D81 /* CEcoInterfaceBus1Factory.c in Sources */ = {isa = PBXBuildFile; fileRef = 01E12DA4258A46B500C9E6A0 /* CEcoInterfaceBus1Factory.c */; };
+		01E12D99258A467800C9E6A0 /* CEcoInterfaceBus1.h in Headers */ = {isa = PBXBuildFile; fileRef = 01E12D97258A467700C9E6A0 /* CEcoInterfaceBus1.h */; };
+		01E12D9A258A467800C9E6A0 /* CEcoInterfaceBus1Factory.h in Headers */ = {isa = PBXBuildFile; fileRef = 01E12D98258A467700C9E6A0 /* CEcoInterfaceBus1Factory.h */; };
+		01E12DA0258A469A00C9E6A0 /* IEcoInterfaceBus1.h in Headers */ = {isa = PBXBuildFile; fileRef = 01E12D9D258A469A00C9E6A0 /* IEcoInterfaceBus1.h */; };
+		01E12DA1258A469A00C9E6A0 /* IdEcoInterfaceBus1.h in Headers */ = {isa = PBXBuildFile; fileRef = 01E12D9E258A469A00C9E6A0 /* IdEcoInterfaceBus1.h */; };
+		01E12DA6258A46B700C9E6A0 /* CEcoInterfaceBus1.c in Sources */ = {isa = PBXBuildFile; fileRef = 01E12DA3258A46B500C9E6A0 /* CEcoInterfaceBus1.c */; };
+		01E12DA7258A46B700C9E6A0 /* CEcoInterfaceBus1Factory.c in Sources */ = {isa = PBXBuildFile; fileRef = 01E12DA4258A46B500C9E6A0 /* CEcoInterfaceBus1Factory.c */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		01135D042C59B5F2009BAEBD /* 00000000000000000000000042757331.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = 00000000000000000000000042757331.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		011D63C8268F2817007C4268 /* IEcoInterfaceBus1FileExt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = IEcoInterfaceBus1FileExt.h; path = ../../../SharedFiles/IEcoInterfaceBus1FileExt.h; sourceTree = "<group>"; };
+		011D63C9268F2817007C4268 /* IEcoInterfaceBus1MemExt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = IEcoInterfaceBus1MemExt.h; path = ../../../SharedFiles/IEcoInterfaceBus1MemExt.h; sourceTree = "<group>"; };
+		01E12D88258A446800C9E6A0 /* lib00000000000000000000000042757331.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = lib00000000000000000000000042757331.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		01E12D97258A467700C9E6A0 /* CEcoInterfaceBus1.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = CEcoInterfaceBus1.h; path = ../../../HeaderFiles/CEcoInterfaceBus1.h; sourceTree = "<group>"; };
+		01E12D98258A467700C9E6A0 /* CEcoInterfaceBus1Factory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = CEcoInterfaceBus1Factory.h; path = ../../../HeaderFiles/CEcoInterfaceBus1Factory.h; sourceTree = "<group>"; };
+		01E12D9D258A469A00C9E6A0 /* IEcoInterfaceBus1.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = IEcoInterfaceBus1.h; path = ../../../SharedFiles/IEcoInterfaceBus1.h; sourceTree = "<group>"; };
+		01E12D9E258A469A00C9E6A0 /* IdEcoInterfaceBus1.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = IdEcoInterfaceBus1.h; path = ../../../SharedFiles/IdEcoInterfaceBus1.h; sourceTree = "<group>"; };
+		01E12DA3258A46B500C9E6A0 /* CEcoInterfaceBus1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = CEcoInterfaceBus1.c; path = ../../../SourceFiles/CEcoInterfaceBus1.c; sourceTree = "<group>"; };
+		01E12DA4258A46B500C9E6A0 /* CEcoInterfaceBus1Factory.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = CEcoInterfaceBus1Factory.c; path = ../../../SourceFiles/CEcoInterfaceBus1Factory.c; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		01135D022C59B5F2009BAEBD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		01E12D86258A446800C9E6A0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		01E12D7F258A446600C9E6A0 = {
+			isa = PBXGroup;
+			children = (
+				01E12D93258A456400C9E6A0 /* Header Files */,
+				01E12D94258A457000C9E6A0 /* Shared Files */,
+				01E12D95258A458600C9E6A0 /* Source Files */,
+				01E12D89258A446800C9E6A0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		01E12D89258A446800C9E6A0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				01E12D88258A446800C9E6A0 /* lib00000000000000000000000042757331.a */,
+				01135D042C59B5F2009BAEBD /* 00000000000000000000000042757331.dylib */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		01E12D93258A456400C9E6A0 /* Header Files */ = {
+			isa = PBXGroup;
+			children = (
+				01E12D97258A467700C9E6A0 /* CEcoInterfaceBus1.h */,
+				01E12D98258A467700C9E6A0 /* CEcoInterfaceBus1Factory.h */,
+			);
+			name = "Header Files";
+			sourceTree = "<group>";
+		};
+		01E12D94258A457000C9E6A0 /* Shared Files */ = {
+			isa = PBXGroup;
+			children = (
+				011D63C8268F2817007C4268 /* IEcoInterfaceBus1FileExt.h */,
+				011D63C9268F2817007C4268 /* IEcoInterfaceBus1MemExt.h */,
+				01E12D9E258A469A00C9E6A0 /* IdEcoInterfaceBus1.h */,
+				01E12D9D258A469A00C9E6A0 /* IEcoInterfaceBus1.h */,
+			);
+			name = "Shared Files";
+			sourceTree = "<group>";
+		};
+		01E12D95258A458600C9E6A0 /* Source Files */ = {
+			isa = PBXGroup;
+			children = (
+				01E12DA3258A46B500C9E6A0 /* CEcoInterfaceBus1.c */,
+				01E12DA4258A46B500C9E6A0 /* CEcoInterfaceBus1Factory.c */,
+			);
+			name = "Source Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		01135D002C59B5F2009BAEBD /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01B910352C5A317400D56D81 /* CEcoInterfaceBus1.h in Headers */,
+				01B910362C5A317400D56D81 /* CEcoInterfaceBus1Factory.h in Headers */,
+				01B910372C5A317400D56D81 /* IEcoInterfaceBus1FileExt.h in Headers */,
+				01B910382C5A317400D56D81 /* IEcoInterfaceBus1MemExt.h in Headers */,
+				01B910392C5A317400D56D81 /* IdEcoInterfaceBus1.h in Headers */,
+				01B9103A2C5A317400D56D81 /* IEcoInterfaceBus1.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		01E12D84258A446800C9E6A0 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01E12DA1258A469A00C9E6A0 /* IdEcoInterfaceBus1.h in Headers */,
+				01E12D9A258A467800C9E6A0 /* CEcoInterfaceBus1Factory.h in Headers */,
+				01E12DA0258A469A00C9E6A0 /* IEcoInterfaceBus1.h in Headers */,
+				011D63CB268F2817007C4268 /* IEcoInterfaceBus1MemExt.h in Headers */,
+				011D63CA268F2817007C4268 /* IEcoInterfaceBus1FileExt.h in Headers */,
+				01E12D99258A467800C9E6A0 /* CEcoInterfaceBus1.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		01135D032C59B5F2009BAEBD /* Dynamic */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01135D052C59B5F3009BAEBD /* Build configuration list for PBXNativeTarget "Dynamic" */;
+			buildPhases = (
+				01135D002C59B5F2009BAEBD /* Headers */,
+				01135D012C59B5F2009BAEBD /* Sources */,
+				01135D022C59B5F2009BAEBD /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Dynamic;
+			productName = Eco.InterfaceBus1;
+			productReference = 01135D042C59B5F2009BAEBD /* 00000000000000000000000042757331.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		01E12D87258A446800C9E6A0 /* Static */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01E12D8C258A446800C9E6A0 /* Build configuration list for PBXNativeTarget "Static" */;
+			buildPhases = (
+				01E12D84258A446800C9E6A0 /* Headers */,
+				01E12D85258A446800C9E6A0 /* Sources */,
+				01E12D86258A446800C9E6A0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Static;
+			productName = Eco.InterfaceBus1;
+			productReference = 01E12D88258A446800C9E6A0 /* lib00000000000000000000000042757331.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		01E12D80258A446600C9E6A0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1230;
+				TargetAttributes = {
+					01135D032C59B5F2009BAEBD = {
+						CreatedOnToolsVersion = 15.2;
+						ProvisioningStyle = Automatic;
+					};
+					01E12D87258A446800C9E6A0 = {
+						CreatedOnToolsVersion = 12.3;
+						DevelopmentTeam = F74HJ9QBT4;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 01E12D83258A446600C9E6A0 /* Build configuration list for PBXProject "Eco.InterfaceBus1" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 01E12D7F258A446600C9E6A0;
+			productRefGroup = 01E12D89258A446800C9E6A0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				01E12D87258A446800C9E6A0 /* Static */,
+				01135D032C59B5F2009BAEBD /* Dynamic */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		01135D012C59B5F2009BAEBD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01B9103B2C5A318700D56D81 /* CEcoInterfaceBus1.c in Sources */,
+				01B9103C2C5A318700D56D81 /* CEcoInterfaceBus1Factory.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		01E12D85258A446800C9E6A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01E12DA6258A46B700C9E6A0 /* CEcoInterfaceBus1.c in Sources */,
+				01E12DA7258A46B700C9E6A0 /* CEcoInterfaceBus1Factory.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		01135D062C59B5F3009BAEBD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXECUTABLE_PREFIX = "";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					ECO_DLL,
+					ECO_EXT,
+					ECO_APPLE,
+					ECO_MEM_EXT,
+					"$(inherited)",
+				);
+				HEADER_SEARCH_PATHS = (
+					../../../HeaderFiles,
+					../../../SharedFiles,
+					../../../../Eco.FileSystemManagement1/SharedFiles,
+					../../../../Eco.MemoryManager1/SharedFiles,
+					../../../../Eco.Core1/SharedFiles,
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				PRODUCT_NAME = 00000000000000000000000042757331;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		01135D072C59B5F3009BAEBD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXECUTABLE_PREFIX = "";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					ECO_DLL,
+					ECO_EXT,
+					ECO_APPLE,
+					ECO_MEM_EXT,
+					"$(inherited)",
+				);
+				HEADER_SEARCH_PATHS = (
+					../../../HeaderFiles,
+					../../../SharedFiles,
+					../../../../Eco.FileSystemManagement1/SharedFiles,
+					../../../../Eco.MemoryManager1/SharedFiles,
+					../../../../Eco.Core1/SharedFiles,
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				PRODUCT_NAME = 00000000000000000000000042757331;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		01E12D8A258A446800C9E6A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					ECO_AARCH64,
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		01E12D8B258A446800C9E6A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = ECO_AARCH64;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		01E12D8D258A446800C9E6A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				EXECUTABLE_PREFIX = lib;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					ECO_LIB,
+					ECO_EXT,
+					ECO_APPLE,
+					ECO_MEM_EXT,
+					"$(inherited)",
+				);
+				HEADER_SEARCH_PATHS = (
+					../../../HeaderFiles,
+					../../../SharedFiles,
+					../../../../Eco.FileSystemManagement1/SharedFiles,
+					../../../../Eco.MemoryManager1/SharedFiles,
+					../../../../Eco.Core1/SharedFiles,
+				);
+				PRODUCT_NAME = 00000000000000000000000042757331;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		01E12D8E258A446800C9E6A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				EXECUTABLE_PREFIX = lib;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					ECO_LIB,
+					ECO_EXT,
+					ECO_MEM_EXT,
+					ECO_APPLE,
+					"$(inherited)",
+				);
+				HEADER_SEARCH_PATHS = (
+					../../../HeaderFiles,
+					../../../SharedFiles,
+					../../../../Eco.FileSystemManagement1/SharedFiles,
+					../../../../Eco.MemoryManager1/SharedFiles,
+					../../../../Eco.Core1/SharedFiles,
+				);
+				PRODUCT_NAME = 00000000000000000000000042757331;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		01135D052C59B5F3009BAEBD /* Build configuration list for PBXNativeTarget "Dynamic" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01135D062C59B5F3009BAEBD /* Debug */,
+				01135D072C59B5F3009BAEBD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		01E12D83258A446600C9E6A0 /* Build configuration list for PBXProject "Eco.InterfaceBus1" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01E12D8A258A446800C9E6A0 /* Debug */,
+				01E12D8B258A446800C9E6A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		01E12D8C258A446800C9E6A0 /* Build configuration list for PBXNativeTarget "Static" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01E12D8D258A446800C9E6A0 /* Debug */,
+				01E12D8E258A446800C9E6A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 01E12D80258A446600C9E6A0 /* Project object */;
+}

@@ -26,7 +26,7 @@
 #include "IEcoBase1.h"
 
 /* x86 */
-
+#if defined(ECO_X86_16) || defined(ECO_X86_32) || defined(ECO_X86_64)
 /* IEcoSystem_x86_16 GID = 00000000-0000-0000-0000-000000CD0100 */
 #ifndef __GID_IEcoSystem_x86_16
 static const UGUID GID_IEcoSystem_x86_16 = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xCD, 0x01, 0x00} };
@@ -43,7 +43,7 @@ static const UGUID GID_IEcoSystem_x86_64 = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00
 #endif /* __GID_IEcoSystem_x86_64 */
 
 /* RISC-V */
-
+#elif defined(ECO_RISCV_32) || defined(ECO_RISCV_64)
 /* IEcoSystem_RV32 GID = 00000000-0000-0000-0000-000050320100 */
 #ifndef __GID_IEcoSystem_RV32
 static const UGUID GID_IEcoSystem_RV32 = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x50, 0x32, 0x01, 0x00} };
@@ -60,7 +60,7 @@ static const UGUID GID_IEcoSystem_RV128 = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00,
 #endif /* __GID_IEcoSystem_RVx128 */
 
 /* ARM/AArch */
-
+#elif defined(ECO_AARCH32) || defined(ECO_AARCH64)
 /* IEcoSystem_ARM GID = 00000000-0000-0000-0000-000001С20100 */
 #ifndef __GID_IEcoSystem_ARM
 static const UGUID GID_IEcoSystem_ARM = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xC2, 0x01, 0x00} };
@@ -77,7 +77,7 @@ static const UGUID GID_IEcoSystem_AARCH64 = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x0
 #endif /* __GID_IEcoSystem_AARCH64 */
 
 /* MIPS */
-
+#elif defined(ECO_MIPS) || defined(ECO_MIPS64)
 /* IEcoSystem_MIPS GID = 00000000-0000-0000-0000-000003660100 */
 #ifndef __GID_IEcoSystem_MIPS
 static const UGUID GID_IEcoSystem_MIPS = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x66, 0x01, 0x00} };
@@ -90,17 +90,17 @@ static const UGUID GID_IEcoSystem_MIPS64 = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00
 
 
 /* AVR8 */
+#elif  defined(ECO_AVR5) || defined(ECO_AVR6)
+/* IEcoSystem_AVR5 GID = 00000000-0000-0000-0000-000000530500 */
+#ifndef __GID_IEcoSystem_AVR5
+static const UGUID GID_IEcoSystem_AVR5 = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x53, 0x05, 0x00} };
+#endif /* __GID_IEcoSystem_AVR5 */
 
-/* IEcoSystem_AVR GID = 00000000-0000-0000-0000-000000530100 */
-#ifndef __GID_IEcoSystem_AVR
-static const UGUID GID_IEcoSystem_AVR = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x53, 0x01, 0x00} };
-#endif /* __GID_IEcoSystem_AVR */
-
-/* IEcoSystem_AVRe GID = 00000000-0000-0000-0000-000000530200 */
-#ifndef __GID_IEcoSystem_AVRe
-static const UGUID GID_IEcoSystem_AVRe = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x53, 0x02, 0x00} };
-#endif /* __GID_IEcoSystem_AVRe */
-
+/* IEcoSystem_AVR6 GID = 00000000-0000-0000-0000-000000530600 */
+#ifndef __GID_IEcoSystem_AVR6
+static const UGUID GID_IEcoSystem_AVR6 = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x53, 0x06, 0x00} };
+#endif /* __GID_IEcoSystem_AVR6 */
+#endif
 
 #ifdef ECO_OS
 
@@ -174,18 +174,18 @@ static const UGUID GID_IEcoSystem_AVRe = { 0x01, 0x10, {0x00, 0x00, 0x00, 0x00, 
 
 #define GID_IEcoSystem GID_IEcoSystem_AARCH64
 
-#elif ECO_AVR
+#elif ECO_AVR5
 
-#define GID_IEcoSystem1 GID_IEcoSystem_AVR
+#define GID_IEcoSystem5 GID_IEcoSystem_AVR5
 
-#define GID_IEcoSystem GID_IEcoSystem_AVR
+#define GID_IEcoSystem GID_IEcoSystem_AVR5
 
-#elif ECO_AVR_E
+#elif ECO_AVR6
 
-#define GID_IEcoSystem1 GID_IEcoSystem_AVR
-#define GID_IEcoSystem2 GID_IEcoSystem_AVRe
+#define GID_IEcoSystem5 GID_IEcoSystem_AVR5
+#define GID_IEcoSystem6 GID_IEcoSystem_AVR6
 
-#define GID_IEcoSystem GID_IEcoSystem_AVRe
+#define GID_IEcoSystem GID_IEcoSystem_AVR6
 
 #else
 #error Please define the architecture

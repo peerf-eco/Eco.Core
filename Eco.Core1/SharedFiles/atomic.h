@@ -263,50 +263,45 @@ int64_t atomicdecrement_int64_t(/* in */ int64_t val);
 #elif ECO_AARCH64
 
 #define atomicincrement_int8_t(val) \
-    (int8_t)((*val)++)
+    (int8_t)__atomic_add_fetch((val), 1, __ATOMIC_SEQ_CST)
 #define atomicincrement_int16_t(val) \
-    (int16_t)((*val)++)
+    (int16_t)__atomic_add_fetch((val), 1, __ATOMIC_SEQ_CST)
 #define atomicincrement_int32_t(val) \
-    (int32_t)((*val)++)
-
+    (int32_t)__atomic_add_fetch((val), 1, __ATOMIC_SEQ_CST)
 #define atomicincrement_int64_t(val) \
-{ \
-    unsigned long tmp; \
-    int result; \
-    asm volatile( \
-        "1: ldaxr   %w0, [%3]\n" \
-        "   add     %w0, %w0, %w4\n" \
-        "   stlxr   %w1, %w0, [%3]\n" \
-        "   cbnz    %w1, 1b" \
-        : "=&r" (result), "=&r" (tmp), "+o" (val) \
-        : "r" (&val), "Ir" (1) \
-        : "cc"); \
-}
+    (int64_t)__atomic_add_fetch((val), 1, __ATOMIC_SEQ_CST)
 
 #define atomicdecrement_int8_t(val) \
-    (int8_t)((*val)--)
+    (int8_t)__atomic_sub_fetch((val), 1, __ATOMIC_SEQ_CST)
 #define atomicdecrement_int16_t(val) \
-    (int16_t)((*val)--)
+    (int16_t)__atomic_sub_fetch((val), 1, __ATOMIC_SEQ_CST)
 #define atomicdecrement_int32_t(val) \
-    (int32_t)((*val)--)
-
+    (int32_t)__atomic_sub_fetch((val), 1, __ATOMIC_SEQ_CST)
 #define atomicdecrement_int64_t(val) \
-{ \
-    unsigned long tmp; \
-    int result; \
-    asm volatile( \
-        "1: ldaxr   %w0, [%3]\n" \
-        "   sub     %w0, %w0, %w4\n" \
-        "   stlxr   %w1, %w0, [%3]\n" \
-        "   cbnz    %w1, 1b" \
-        : "=&r" (result), "=&r" (tmp), "+o" (val) \
-        : "r" (&val), "Ir" (i) \
-        : "cc"); \
-}
+    (int64_t)__atomic_sub_fetch((val), 1, __ATOMIC_SEQ_CST)
+
+#elif defined(ECO_RISCV_32) || defined(ECO_RISCV_64) || defined(ECO_RISCV_128)
+
+#define atomicincrement_int8_t(val) \
+    (int8_t)__atomic_add_fetch((val), 1, __ATOMIC_SEQ_CST)
+#define atomicincrement_int16_t(val) \
+    (int16_t)__atomic_add_fetch((val), 1, __ATOMIC_SEQ_CST)
+#define atomicincrement_int32_t(val) \
+    (int32_t)__atomic_add_fetch((val), 1, __ATOMIC_SEQ_CST)
+#define atomicincrement_int64_t(val) \
+    (int64_t)__atomic_add_fetch((val), 1, __ATOMIC_SEQ_CST)
+
+#define atomicdecrement_int8_t(val) \
+    (int8_t)__atomic_sub_fetch((val), 1, __ATOMIC_SEQ_CST)
+#define atomicdecrement_int16_t(val) \
+    (int16_t)__atomic_sub_fetch((val), 1, __ATOMIC_SEQ_CST)
+#define atomicdecrement_int32_t(val) \
+    (int32_t)__atomic_sub_fetch((val), 1, __ATOMIC_SEQ_CST)
+#define atomicdecrement_int64_t(val) \
+    (int64_t)__atomic_sub_fetch((val), 1, __ATOMIC_SEQ_CST)
 
 #else
 
-//#warning Atomic operation not defined
 
 #define atomicincrement_int8_t(val) \
     (int8_t)((*val)++)
@@ -316,6 +311,8 @@ int64_t atomicdecrement_int64_t(/* in */ int64_t val);
     (int32_t)((*val)++)
 #define atomicincrement_int64_t(val) \
     (int64_t)((*val)++)
+#define atomicdecrement_int8_t(val) \
+    (int8_t)((*val)--)
 #define atomicdecrement_int16_t(val) \
     (int16_t)((*val)--)
 #define atomicdecrement_int32_t(val) \
@@ -413,8 +410,6 @@ int64_t atomicdecrement_int64_t(/* in */ int64_t val);
     (int64_t)OSAtomicDecrement64(val)
 
 #else
-
-//#warning Atomic operation not defined
 
 #define atomicincrement_int8_t(val) \
     (int8_t)((*val)++)

@@ -26,15 +26,15 @@
 
 /*
  * <код ошибки>
- *   ERR_ECO_SUCCESES
+ *   ERR_ECO_SUCCESS 
  * </код ошибки>
  *
  * <описание>
  *   Выполнено успешно.
  * </описание>
  */
-#define ERR_ECO_SUCCESES                0x0000
-#define ERR_ECO_OK                      ERR_ECO_SUCCESES
+#define ERR_ECO_SUCCESS                 ((int16_t)0x0000)
+#define ERR_ECO_OK                      ERR_ECO_SUCCESS 
 
 /*
  * <код ошибки>
@@ -45,7 +45,7 @@
  *   Коды ошибок определенные пользователем.
  * </описание>
  */
-#define ERR_ECO_USER                    0x0002
+#define ERR_ECO_USER                    ((int16_t)0x0002)
 
 /*
  * <код ошибки>
@@ -56,7 +56,7 @@
  *   Непредвиденное условие. Катастрофический сбой.
  * </описание>
  */
-#define ERR_ECO_UNEXPECTED              0xFFFF
+#define ERR_ECO_UNEXPECTED              ((int16_t)0xFFFF)
 
 /*
  * <код ошибки>
@@ -67,7 +67,7 @@
  *   Было передано неправильное значение указателя.
  * </описание>
  */
-#define ERR_ECO_POINTER                 0xFFEE
+#define ERR_ECO_POINTER                 ((int16_t)0xFFEE)
 
 /*
  * <код ошибки>
@@ -78,7 +78,7 @@
  *  Такой интерфейс не поддерживается.
  * </описание>
  */
-#define ERR_ECO_NOINTERFACE             0xFFED
+#define ERR_ECO_NOINTERFACE             ((int16_t)0xFFED)
 
 /*
  * <код ошибки>
@@ -89,7 +89,7 @@
  *  Системный интерфейс не поддерживается.
  * </описание>
  */
-#define ERR_ECO_NOSYSTEM                0xFFEC
+#define ERR_ECO_NOSYSTEM                ((int16_t)0xFFEC)
 
 /*
  * <код ошибки>
@@ -100,7 +100,7 @@
  *  Интерфейсная шина не поддерживается.
  * </описание>
  */
-#define ERR_ECO_NOBUS                   0xFFEB
+#define ERR_ECO_NOBUS                   ((int16_t)0xFFEB)
 
 /*
  * <код ошибки>
@@ -111,7 +111,7 @@
  *  Агрегирование не поддерживается.
  * </описание>
  */
-#define ERR_ECO_NOAGGREGATION           0xFFEA
+#define ERR_ECO_NOAGGREGATION           ((int16_t)0xFFEA)
 
 /*
  * <код ошибки>
@@ -122,7 +122,7 @@
  *  Компонент не найден.
  * </описание>
  */
-#define ERR_ECO_COMPONENT_NOTFOUND      0xFFE9
+#define ERR_ECO_COMPONENT_NOTFOUND      ((int16_t)0xFFE9)
 
 /*
  * <код ошибки>
@@ -133,7 +133,7 @@
  *  Сбой при попытке выделения памяти.
  * </описание>
  */
-#define ERR_ECO_OUTOFMEMORY             0xFFE8
+#define ERR_ECO_OUTOFMEMORY             ((int16_t)0xFFE8)
 
 /*
  * <код ошибки>
@@ -144,7 +144,7 @@
  *  Компонент управления памятью не зарегистрирован.
  * </описание>
  */
-#define ERR_ECO_MEMMGR_NOTREG           0xFFE7
+#define ERR_ECO_MEMMGR_NOTREG           ((int16_t)0xFFE7)
 
 /*
  * <код ошибки>
@@ -155,7 +155,7 @@
  *  Сбой с получением распределителя памяти.
  * </описание>
  */
-#define ERR_ECO_GET_MEMORY_ALLOCATOR    0xFFE6
+#define ERR_ECO_GET_MEMORY_ALLOCATOR    ((int16_t)0xFFE6)
 
 /*
  * <код ошибки>
@@ -166,7 +166,7 @@
  *   Неопознанная ошибка.
  * </описание>
  */
-#define ERR_ECO_FAIL                    0xFFE5
+#define ERR_ECO_FAIL                    ((int16_t)0xFFE5)
 
 /*
  * <код ошибки>
@@ -177,7 +177,7 @@
  *   Не реализовано.
  * </описание>
  */
-#define ERR_ECO_NOTIMPL                 0xFFE4
+#define ERR_ECO_NOTIMPL                 ((int16_t)0xFFE4)
 
 /*
  * <код ошибки>
@@ -188,7 +188,19 @@
  *   Один или несколько аргументов являются недопустимыми.
  * </описание>
  */
-#define ERR_ECO_INVALIDARG               0xFFE3
+#define ERR_ECO_INVALIDARG               ((int16_t)0xFFE3)
+
+/*
+ * <код ошибки>
+ *   ERR_ECO_INVALID_ARGUMENT
+ * </код ошибки>
+ *
+ * <описание>
+ *   Синоним ERR_ECO_INVALIDARG: один или несколько аргументов являются недопустимыми
+ *   (например, хэндл не является Головой-Стражем контейнера Simplex).
+ * </описание>
+ */
+#define ERR_ECO_INVALID_ARGUMENT         ERR_ECO_INVALIDARG
 
 /*
  * <код ошибки>
@@ -199,7 +211,7 @@
  *  Компонент управления файловой системой не зарегистрирован.
  * </описание>
  */
-#define ERR_ECO_FILEMGR_NOTREG           0xFFE2
+#define ERR_ECO_FILEMGR_NOTREG           ((int16_t)0xFFE2)
 
 /*
  * <код ошибки>
@@ -210,28 +222,29 @@
  *  Компонент управления сетью не зарегистрирован.
  * </описание>
  */
-#define ERR_ECO_NETMGR_NOTREG           0xFFE1
+#define ERR_ECO_NETMGR_NOTREG           ((int16_t)0xFFE1)
+
 
 /*
  * <код ошибки>
- *   ERR_ECO_OUTINTERFACE_NOCONNECTION
+ *   ERR_ECO_INDEX_OUT_OF_BOUNDS
  * </код ошибки>
  *
  * <описание>
- *  Подключаемый объект не поддерживает исходящий интерфейс.
+ *  Индекс выходит за границы допустимого диапазона контейнера.
  * </описание>
  */
-#define ERR_ECO_OUTINTERFACE_NOCONNECTION   0xFFE0
+#define ERR_ECO_INDEX_OUT_OF_BOUNDS      ((int16_t)0xFFE0)
 
 /*
  * <код ошибки>
- *   ERR_ECO_NOPYTHONBRIDGE
+ *   ERR_ECO_VALUE_NOT_FOUND
  * </код ошибки>
  *
  * <описание>
- *  Мост Python не поддерживается.
+ *  Запрошенное значение не найдено в контейнере.
  * </описание>
  */
-#define ERR_ECO_NOPYTHONBRIDGE              0xFFDF
+#define ERR_ECO_VALUE_NOT_FOUND          ((int16_t)0xFFDF)
 
 #endif /* __ERR_ECO_CODES_H__ */

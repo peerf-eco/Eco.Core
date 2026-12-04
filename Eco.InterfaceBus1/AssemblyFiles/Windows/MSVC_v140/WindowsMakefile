@@ -1,0 +1,118 @@
+# Configurations
+
+# Platform detection
+PLATFORM = Windows
+
+ifeq ($(OS), Windows_NT)
+	#WINDOWS USE THESE DEFINITIONS
+	RM = -rm -f
+	SLASH = \\
+	SWALLOW_OUTPUT = >nul 2>nul
+	TOOLCHAIN = 
+	TOOL = 
+	VCVARS = C:\\Dev\\toolchain\\MSVisualStudio-17.13.0\\BuildTools\\VC\\Auxiliary\\Build\\vcvarsall.bat
+	MSSDK = C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.22621.0
+else
+	#LINUX USE THESE DEFINITIONS
+	RM = -rm -f
+	SLASH = /
+	SWALLOW_OUTPUT =
+	TOOLCHAIN = 
+	TOOL = 
+endif 
+
+# Target configuration
+ifeq ($(TARGET), 1)
+    OUT_TARGET = 00000000000000000000000042757331.lib
+    BASE_TARGET = Static
+    CCFLAGS_TARGET = /NOLOGO /Gz /TC /W4 /GL /Zc:__cplusplus /D_CRT_SECURE_NO_WARNINGS
+    CCFLAGS_TARGET += /D__STDC_VERSION__=199901L /DECO_MEM_EXT /DECO_FILE_EXT /DECO_NET_EXT /DECO_WINDOWS /DECO_LIB
+    LDFLAGS_TARGET = /NOLOGO /SUBSYSTEM:CONSOLE /LTCG /INCREMENTAL:NO
+else
+    OUT_TARGET = 00000000000000000000000042757331.dll
+    BASE_TARGET = Dynamic
+    CCFLAGS_TARGET = /NOLOGO /Gz /TC /W4 /GL /Zc:__cplusplus /D_CRT_SECURE_NO_WARNINGS
+    CCFLAGS_TARGET += /D__STDC_VERSION__=199901L /DECO_MEM_EXT /DECO_FILE_EXT /DECO_NET_EXT /DECO_WINDOWS /DECO_DLL
+    LDFLAGS_TARGET = /NOLOGO /SUBSYSTEM:CONSOLE /LTCG /INCREMENTAL:NO
+endif
+
+# Debug symbols configuration
+ifeq ($(DEBUG), 1)
+    CONFIG_TARGET = $(BASE_TARGET)Debug
+    CCFLAGS_TARGET += /Zi /Fd$(subst /,$(SLASH),$(OUT_DIR)/$(OUT_TARGET:.lib=.pdb))
+    LDFLAGS_TARGET += /DEBUG
+    ifeq ($(TARGET), 1)
+        LDFLAGS_TARGET += /PDB:$(subst /,$(SLASH),$(OUT_DIR)/$(OUT_TARGET:.dll=.pdb))
+    endif
+else
+    CONFIG_TARGET = $(BASE_TARGET)Release
+    CCFLAGS_TARGET += /Z7
+    LDFLAGS_TARGET += /DEBUG:NONE
+endif
+
+# Architecture selection
+ifeq ($(ARCH), x86)
+    CCFLAGS_TARGET += /DECO_X86_32
+    LDFLAGS_TARGET += /MACHINE:X86
+    ARCH_TARGET = x86
+else ifeq ($(ARCH), x64)
+    CCFLAGS_TARGET += /DECO_X86_64  
+    LDFLAGS_TARGET += /MACHINE:X64
+    ARCH_TARGET = amd64
+endif
+
+# Include directories
+INC = \
+/I ..$(SLASH)..$(SLASH)..$(SLASH)HeaderFiles \
+/I ..$(SLASH)..$(SLASH)..$(SLASH)SharedFiles \
+/I "$(ECO_FRAMEWORK)$(SLASH)Eco.Core1$(SLASH)SharedFiles" \
+/I "$(ECO_FRAMEWORK)$(SLASH)Eco.System1$(SLASH)SharedFiles" \
+/I "$(ECO_FRAMEWORK)$(SLASH)Eco.InterfaceBus1$(SLASH)SharedFiles" \
+/I "$(ECO_FRAMEWORK)$(SLASH)Eco.MemoryManager1$(SLASH)SharedFiles" \
+/I "$(ECO_FRAMEWORK)$(SLASH)Eco.FileSystemManagement1$(SLASH)SharedFiles" 
+
+# Source files.
+SRC = \
+..$(SLASH)..$(SLASH)..$(SLASH)SourceFiles$(SLASH)CEcoInterfaceBus1.c \
+..$(SLASH)..$(SLASH)..$(SLASH)SourceFiles$(SLASH)CEcoInterfaceBus1Factory.c
+
+# Libraries
+LIBS = "kernel32.lib" "user32.lib" "gdi32.lib" "winspool.lib" "comdlg32.lib" "advapi32.lib" "shell32.lib" "ole32.lib" "oleaut32.lib" "uuid.lib" "odbc32.lib" "odbccp32.lib"
+ 
+# Object files
+OBJ = $(SRC:.c=.o)
+
+OUT = $(OUT_TARGET)
+OUT_DIR = ..$(SLASH)..$(SLASH)..$(SLASH)BuildFiles$(SLASH)$(PLATFORM)$(SLASH)$(ARCH_TARGET)$(SLASH)$(CONFIG_TARGET)
+
+# C/C++ compiler flags
+CCFLAGS = $(CCFLAGS_TARGET)
+ 
+ # Compile flags
+LDFLAGS = $(LDFLAGS_TARGET)
+
+# tools
+CC = cmd /c "$(VCVARS) $(ARCH) > nul && cl"
+LD = cmd /c "$(VCVARS) $(ARCH) > nul && link"
+AR = cmd /c "$(VCVARS) $(ARCH) > nul && lib"
+
+ifeq ($(TARGET), 1)
+	CMD_TARGET=$(AR) /OUT:$(OUT_DIR)$(SLASH)$(OUT) $(OBJ) $(LDFLAGS)
+else
+	CMD_TARGET=$(LD) /DLL $(LIBS) /OUT:$(OUT_DIR)$(SLASH)$(OUT) $(OBJ) $(LDFLAGS)
+endif
+ 
+.SUFFIXES: .c
+
+all:  $(OUT)
+
+.c.o:
+	mkdir -p "$(subst /,\,$(OUT_DIR))"
+	$(GNU)$(CC) $(INC) $(CCFLAGS) /c $< /Fo$@
+ 
+$(OUT): $(OBJ)
+	$(CMD_TARGET)
+	$(RM) $(OBJ)
+
+clean:
+	$(RM) $(OBJ) $(OUT_DIR)$(SLASH)$(OUT) $(OUT_DIR)$(SLASH)*.pdb $(OUT_DIR)$(SLASH)*.ilk
