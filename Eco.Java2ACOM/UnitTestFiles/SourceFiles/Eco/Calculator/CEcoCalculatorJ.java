@@ -2,55 +2,63 @@ package Eco.Calculator;
 
 import Eco.Core.ErrEcoCodes;
 import Eco.Core.IEcoUnknown;
-import Eco.Core.IEcoUnknownPtr;
+import Eco.Core.Pointer;
 import Eco.Core.UGUID;
 
-public class CEcoCalculatorJ {
-    private IEcoCalculatorX m_iCalcX = null;
-    private IEcoCalculatorY m_iCalcY = null;
-    private int m_cRef = 0;
+class CEcoCalculatorJ {
+    private final IEcoCalculatorX m_iCalcX;
+    private final IEcoCalculatorY m_iCalcY;
+    private int m_cRef;
 
-    public short create(IEcoUnknownPtr pICalcX) {
+    CEcoCalculatorJ() {
         m_iCalcX = new CEcoCalculatorJ_IEcoCalculatorX();
         m_iCalcY = new CEcoCalculatorJ_IEcoCalculatorY();
         m_cRef = 1;
-        pICalcX.iUnk = m_iCalcX;
+    }
+
+    short Init(IEcoUnknown iUnkSystem) {
         return ErrEcoCodes.ERR_ECO_OK;
     }
 
-    private short QueryInterface(UGUID riid, IEcoUnknownPtr pIUnk) {
+    short Create(IEcoUnknown iUnkSystem, IEcoUnknown iUnkOuter) {
+        return ErrEcoCodes.ERR_ECO_OK;
+    }
+
+    void Delete() {}
+
+    short QueryInterface(UGUID riid, Pointer<IEcoUnknown> pIUnk) {
         if (riid.equals(IEcoCalculatorX.IID)) {
-            pIUnk.iUnk = m_iCalcX;
+            pIUnk.value = m_iCalcX;
             m_iCalcX.AddRef();
         } else if (riid.equals(IEcoCalculatorY.IID)) {
-            pIUnk.iUnk = m_iCalcY;
+            pIUnk.value = m_iCalcY;
             m_iCalcY.AddRef();
         } else if (riid.equals(IEcoUnknown.IID)) {
-            pIUnk.iUnk = m_iCalcX;
+            pIUnk.value = m_iCalcX;
             m_iCalcX.AddRef();
         } else {
-            pIUnk.iUnk = null;
+            pIUnk.value = null;
             return ErrEcoCodes.ERR_ECO_NOINTERFACE;
         }
         return ErrEcoCodes.ERR_ECO_OK;
     }
 
-    private int AddRef() {
+    int AddRef() {
         m_cRef++;
-        return ErrEcoCodes.ERR_ECO_OK;
+        return m_cRef;
     }
 
-    private int Release() {
+    int Release() {
         m_cRef--;
         if (m_cRef == 0) {
-            // ???
+            Delete();
         }
-        return ErrEcoCodes.ERR_ECO_OK;
+        return m_cRef;
     }
 
     private class CEcoCalculatorJ_IEcoCalculatorX implements IEcoCalculatorX {
         @Override
-        public short QueryInterface(UGUID riid, IEcoUnknownPtr pIUnk) {
+        public short QueryInterface(UGUID riid, Pointer<IEcoUnknown> pIUnk) {
             return CEcoCalculatorJ.this.QueryInterface(riid, pIUnk);
         }
 
@@ -77,7 +85,7 @@ public class CEcoCalculatorJ {
 
     private class CEcoCalculatorJ_IEcoCalculatorY implements IEcoCalculatorY {
         @Override
-        public short QueryInterface(UGUID riid, IEcoUnknownPtr pIUnk) {
+        public short QueryInterface(UGUID riid, Pointer<IEcoUnknown> pIUnk) {
             return CEcoCalculatorJ.this.QueryInterface(riid, pIUnk);
         }
 

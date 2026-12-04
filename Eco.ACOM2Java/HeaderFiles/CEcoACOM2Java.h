@@ -59,16 +59,23 @@ typedef struct CEcoACOM2Java_3F41E2AA {
     /* Instance data */
     IEcoTypeLib1* m_pITypeLib;
     JavaVM* m_jvm;
-    JNIEnv* m_env;
-    IEcoList1* m_components;
+    IEcoList1* m_componentFactories;
+    IEcoList1* m_descCacheList;
 
 } CEcoACOM2Java_3F41E2AA;
 
+
+typedef struct EcoDescCacheEntry {
+    UGUID riid;
+    IEcoInterfaceDirectory1* pIDirectory;
+    IEcoInterfaceDescriptor1* pIDesc;
+} EcoDescCacheEntry;
 
 typedef struct MethodContext {
     struct EcoJavaProxy* proxy;
     uint16_t methodIndex;
     IEcoMethodDescriptor1* methodDesc;
+    ffi_type** argTypes;
     ffi_closure* closure;
     ffi_cif cif;
     char* jniName;
@@ -76,24 +83,33 @@ typedef struct MethodContext {
     jmethodID methodId;
 } MethodContext;
 
+struct EcoJavaProxyGroup;
+
 typedef struct EcoJavaProxy {
     void** m_pVTbl;
     uint32_t m_cRef;
     IEcoMemoryAllocator1* m_pIMem;
     IEcoTypeLib1* m_pITypeLib;
+    IEcoList1* m_pDescCacheList;
+    IEcoInterfaceDirectory1* m_pIDirectory;
     IEcoInterfaceDescriptor1* m_pIDesc;
-    JNIEnv* m_env;
+    JavaVM* m_jvm;
     jobject m_obj;
     MethodContext* m_methods;
+    UGUID m_iid;
+    struct EcoJavaProxyGroup* m_group;
 } EcoJavaProxy;
+
+typedef struct EcoJavaProxyGroup {
+    EcoJavaProxy** proxies;
+    uint32_t count;
+    IEcoMemoryAllocator1* pIMem;
+} EcoJavaProxyGroup;
 
 typedef struct EcoTypeMap {
     bool_t isPrimitive;
     const char_t* jniSignature;
     const char_t* jniClassName;
 } EcoTypeMap;
-
-static jobject UGUIDPtrToJavaObject(JNIEnv* env, const UGUID* uguid);
-static int16_t createProxyForInterface(JNIEnv* env, const UGUID* riid, jobject obj, IEcoMemoryAllocator1* pIMem, voidptr_t* ppv);
 
 #endif /* __C_ECOACOM2JAVA_H__ */

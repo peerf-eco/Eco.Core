@@ -52,7 +52,7 @@ void SaveTypeLib_IEcoCalculatorX(IEcoTypeLib1* pTypeLib) {
     IEcoInterfaceDirectoryEntry1* pEntry = NULL;
     IEcoMethodDescriptor1* pMethod = NULL;
     IEcoParamDescriptor1* pParam = NULL;
-    char_t* fileName = NULL;
+    char_t* filePath = NULL;
 
     /* 1. Get the builder */
     pTypeLib->pVTbl->CreateBuilder(pTypeLib, &pBuilder);
@@ -65,21 +65,29 @@ void SaveTypeLib_IEcoCalculatorX(IEcoTypeLib1* pTypeLib) {
     pBuilder->pVTbl->CreateMethod(pBuilder, "Addition", 0, &pMethod);
     pBuilder->pVTbl->CreateParameter(pBuilder, "a", ECO_TYPE_INT16, ECO_PARAM_IN, &pParam);
     pMethod->pVTbl->AddParameter(pMethod, pParam);
+    pParam->pVTbl->Release(pParam);
     pBuilder->pVTbl->CreateParameter(pBuilder, "b", ECO_TYPE_INT16, ECO_PARAM_IN, &pParam);
     pMethod->pVTbl->AddParameter(pMethod, pParam);
-    pBuilder->pVTbl->CreateParameter(pBuilder, "", ECO_TYPE_INT32, ECO_PARAM_OUT, &pParam);
+    pParam->pVTbl->Release(pParam);
+    pBuilder->pVTbl->CreateParameter(pBuilder, "", ECO_TYPE_INT32, ECO_PARAM_RETVAL, &pParam);
     pMethod->pVTbl->set_Result(pMethod, pParam);
+    pParam->pVTbl->Release(pParam);
     pDesc->pVTbl->AddMethod(pDesc, pMethod);
+    pMethod->pVTbl->Release(pMethod);
 
     /* --- int16_t Subtraction([in] int16_t a, [in] int16_t b) --- */
     pBuilder->pVTbl->CreateMethod(pBuilder, "Subtraction", 0, &pMethod);
     pBuilder->pVTbl->CreateParameter(pBuilder, "a", ECO_TYPE_INT16, ECO_PARAM_IN, &pParam);
     pMethod->pVTbl->AddParameter(pMethod, pParam);
+    pParam->pVTbl->Release(pParam);
     pBuilder->pVTbl->CreateParameter(pBuilder, "b", ECO_TYPE_INT16, ECO_PARAM_IN, &pParam);
     pMethod->pVTbl->AddParameter(pMethod, pParam);
-    pBuilder->pVTbl->CreateParameter(pBuilder, "", ECO_TYPE_INT16, ECO_PARAM_OUT, &pParam);
+    pParam->pVTbl->Release(pParam);
+    pBuilder->pVTbl->CreateParameter(pBuilder, "", ECO_TYPE_INT16, ECO_PARAM_RETVAL, &pParam);
     pMethod->pVTbl->set_Result(pMethod, pParam);
+    pParam->pVTbl->Release(pParam);
     pDesc->pVTbl->AddMethod(pDesc, pMethod);
+    pMethod->pVTbl->Release(pMethod);
 
     /* 3. Create the directory entry */
     pBuilder->pVTbl->CreateInterfaceDirectoryEntry(pBuilder, "IEcoCalculatorX", "Eco.Calculator", &IID_IEcoCalculatorX, pDesc, &pEntry);
@@ -89,9 +97,9 @@ void SaveTypeLib_IEcoCalculatorX(IEcoTypeLib1* pTypeLib) {
     pDir->pVTbl->AddEntry(pDir, -1, pEntry);
 
     /* 5. Persist via the type-library main interface */
-    fileName = UGUIDPtrToTypeLibFileName(&IID_IEcoCalculatorX);
-    pTypeLib->pVTbl->SaveFile(pTypeLib, fileName, pDir);
-    free(fileName);
+    filePath = UGUIDPtrToTypeLibFilePath(&IID_IEcoCalculatorX);
+    pTypeLib->pVTbl->SaveFile(pTypeLib, filePath, pDir);
+    free(filePath);
 
     /* Release */
     pEntry->pVTbl->Release(pEntry);
@@ -119,7 +127,7 @@ void SaveTypeLib_IEcoCalculatorY(IEcoTypeLib1* pTypeLib) {
     IEcoInterfaceDirectoryEntry1* pEntry = NULL;
     IEcoMethodDescriptor1* pMethod = NULL;
     IEcoParamDescriptor1* pParam = NULL;
-    char_t* fileName = NULL;
+    char_t* filePath = NULL;
 
     /* 1. Get the builder */
     pTypeLib->pVTbl->CreateBuilder(pTypeLib, &pBuilder);
@@ -132,21 +140,29 @@ void SaveTypeLib_IEcoCalculatorY(IEcoTypeLib1* pTypeLib) {
     pBuilder->pVTbl->CreateMethod(pBuilder, "Multiplication", 0, &pMethod);
     pBuilder->pVTbl->CreateParameter(pBuilder, "a", ECO_TYPE_INT16, ECO_PARAM_IN, &pParam);
     pMethod->pVTbl->AddParameter(pMethod, pParam);
+    pParam->pVTbl->Release(pParam);
     pBuilder->pVTbl->CreateParameter(pBuilder, "b", ECO_TYPE_INT16, ECO_PARAM_IN, &pParam);
     pMethod->pVTbl->AddParameter(pMethod, pParam);
-    pBuilder->pVTbl->CreateParameter(pBuilder, "", ECO_TYPE_INT32, ECO_PARAM_OUT, &pParam);
+    pParam->pVTbl->Release(pParam);
+    pBuilder->pVTbl->CreateParameter(pBuilder, "", ECO_TYPE_INT32, ECO_PARAM_RETVAL, &pParam);
     pMethod->pVTbl->set_Result(pMethod, pParam);
+    pParam->pVTbl->Release(pParam);
     pDesc->pVTbl->AddMethod(pDesc, pMethod);
+    pMethod->pVTbl->Release(pMethod);
 
     /* --- int16_t Division([in] int16_t a, [in] int16_t b) --- */
     pBuilder->pVTbl->CreateMethod(pBuilder, "Division", 0, &pMethod);
     pBuilder->pVTbl->CreateParameter(pBuilder, "a", ECO_TYPE_INT16, ECO_PARAM_IN, &pParam);
     pMethod->pVTbl->AddParameter(pMethod, pParam);
+    pParam->pVTbl->Release(pParam);
     pBuilder->pVTbl->CreateParameter(pBuilder, "b", ECO_TYPE_INT16, ECO_PARAM_IN, &pParam);
     pMethod->pVTbl->AddParameter(pMethod, pParam);
-    pBuilder->pVTbl->CreateParameter(pBuilder, "", ECO_TYPE_INT16, ECO_PARAM_OUT, &pParam);
+    pParam->pVTbl->Release(pParam);
+    pBuilder->pVTbl->CreateParameter(pBuilder, "", ECO_TYPE_INT16, ECO_PARAM_RETVAL, &pParam);
     pMethod->pVTbl->set_Result(pMethod, pParam);
+    pParam->pVTbl->Release(pParam);
     pDesc->pVTbl->AddMethod(pDesc, pMethod);
+    pMethod->pVTbl->Release(pMethod);
 
     /* 3. Create the directory entry */
     pBuilder->pVTbl->CreateInterfaceDirectoryEntry(pBuilder, "IEcoCalculatorY", "Eco.Calculator", &IID_IEcoCalculatorY, pDesc, &pEntry);
@@ -156,9 +172,9 @@ void SaveTypeLib_IEcoCalculatorY(IEcoTypeLib1* pTypeLib) {
     pDir->pVTbl->AddEntry(pDir, -1, pEntry);
 
     /* 5. Persist via the type-library main interface */
-    fileName = UGUIDPtrToTypeLibFileName(&IID_IEcoCalculatorY);
-    pTypeLib->pVTbl->SaveFile(pTypeLib, fileName, pDir);
-    free(fileName);
+    filePath = UGUIDPtrToTypeLibFilePath(&IID_IEcoCalculatorY);
+    pTypeLib->pVTbl->SaveFile(pTypeLib, filePath, pDir);
+    free(filePath);
 
     /* Release */
     pEntry->pVTbl->Release(pEntry);

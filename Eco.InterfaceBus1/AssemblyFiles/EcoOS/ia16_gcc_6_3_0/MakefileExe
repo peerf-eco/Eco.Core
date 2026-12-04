@@ -1,0 +1,114 @@
+ifeq ($(OS), Windows_NT)
+	#WINDOWS USE THESE DEFINITIONS
+	RM = -del /q /f
+	SLASH = \\
+	SWALLOW_OUTPUT = >nul 2>nul
+	TOOLCHAIN = $(ECO_TOOLCHAIN)/xpack-gcc-13.3.0-1/bin/
+	TOOL = 
+else
+	#LINUX USE THESE DEFINITIONS
+	RM = -rm -f
+	SLASH = /
+	SWALLOW_OUTPUT =
+	TOOLCHAIN = 
+	TOOL = ia16-elf-
+endif 
+
+ifeq ($(TARGET), 1)
+OUT_TARGET = EcoOS
+ifeq ($(DEBUG), 1)
+CONFIG_TARGET = StaticDebug
+CCFLAGS_TARGET = -Wall -g -DECO_LIB
+LDFLAGS_TARGET =
+ARCH_TARGET = x86_16
+else
+CONFIG_TARGET = StaticRelease
+CCFLAGS_TARGET = -DECO_LIB
+LDFLAGS_TARGET =
+ARCH_TARGET = x86_16
+endif
+else
+OUT_TARGET = EcoOS
+ifeq ($(DEBUG), 1)
+CONFIG_TARGET = DynamicDebug
+CCFLAGS_TARGET = -Wall -g -DECO_DLL
+LDFLAGS_TARGET = 
+ARCH_TARGET = x86_16
+else
+CONFIG_TARGET = DynamicRelease
+CCFLAGS_TARGET = -DECO_DLL
+LDFLAGS_TARGET = 
+ARCH_TARGET = x86_16
+endif
+endif
+
+
+# source files.
+SRC = \
+..$(SLASH)..$(SLASH)..$(SLASH)UnitTestFiles$(SLASH)SourceFiles$(SLASH)EcoVBIOS1.c
+
+# assembler files
+ASM = #\
+#entry.S
+
+# linker file
+LNK = ..$(SLASH)..$(SLASH)..$(SLASH)UnitTestFiles$(SLASH)SourceFiles$(SLASH)linker.ld
+
+
+OBJ = $(ASM:.S=.o) $(SRC:.c=.o) 
+
+OUT = KERNEL.BIN
+OUT_DIR = ..$(SLASH)..$(SLASH)..$(SLASH)BuildFiles$(SLASH)EcoOS$(SLASH)x86_16
+
+# include directories
+INC = \
+-I ..$(SLASH)..$(SLASH)..$(SLASH)HeaderFiles \
+-I ..$(SLASH)..$(SLASH)..$(SLASH)SharedFiles \
+-I $(ECO_FRAMEWORK)$(SLASH)Eco.Core1$(SLASH)SharedFiles \
+-I $(ECO_FRAMEWORK)$(SLASH)Eco.InterfaceBus1$(SLASH)SharedFiles \
+-I $(ECO_FRAMEWORK)$(SLASH)Eco.MemoryManager1$(SLASH)SharedFiles \
+-I $(ECO_FRAMEWORK)$(SLASH)Eco.FileSystemManagement1$(SLASH)SharedFiles
+
+LIB = \
+-L ..$(SLASH)..$(SLASH)..$(SLASH)BuildFiles$(SLASH)EcoOS$(SLASH)$(ARCH_TARGET)$(SLASH)$(CONFIG_TARGET) \
+-L $(ECO_FRAMEWORK)$(SLASH)Eco.InterfaceBus1$(SLASH)BuildFiles$(SLASH)EcoOS$(SLASH)$(ARCH_TARGET)$(SLASH)StaticRelease \
+-L $(ECO_FRAMEWORK)$(SLASH)Eco.FileSystemManagement1$(SLASH)BuildFiles$(SLASH)EcoOS$(SLASH)$(ARCH_TARGET)$(SLASH)StaticRelease \
+-L $(ECO_FRAMEWORK)$(SLASH)Eco.MemoryManager1$(SLASH)BuildFiles$(SLASH)EcoOS$(SLASH)$(ARCH_TARGET)$(SLASH)StaticRelease 
+
+# c/C++ compiler flags
+CCFLAGS = -Wall -Os -Wno-missing-braces -Wno-discarded-qualifiers -march=i186 -masm=intel -fno-builtin -fno-builtin-memset -nostdinc -fno-tree-loop-distribute-patterns -nostdlib -ffreestanding -fno-tree-loop-vectorize -fno-tree-slp-vectorize -DECO_OS -DECO_LIB -DUGUID_UTILITY
+ASMFLAGS =  
+LINKFLAGS = -Map kernel.map -nostdlib -static 
+
+# compiler
+CC = $(TOOL)gcc
+AR = $(TOOL)gcc-ar
+LD = $(TOOL)ld
+OC = $(TOOL)objcopy
+AS = $(TOOL)as
+ 
+# library paths
+LIBS = $(LIB) -l00000000000000000000000042494F53
+
+ 
+# compile flags
+LDFLAGS = -g
+ 
+.SUFFIXES: .c
+ 
+.S.obj:
+	$(AS)  $(ASMFLAGS)  $< -o $@
+
+.c.o:
+	$(CC) $(INC) $(CCFLAGS) -c $< -o $@
+
+$(OUT): kernel.elf
+	$(OC) kernel.elf  -O binary $(OUT_DIR)$(SLASH)$(OUT)
+	rm $(OBJ)
+
+kernel.elf: $(OBJ) $(STDLIB) 
+	$(LD) -T$(LNK) $(OBJ) -o kernel.elf  $(LIBS)
+ 
+ 
+clean:
+	del -rf $(OBJ) $(OUT_DIR)\$(OUT)

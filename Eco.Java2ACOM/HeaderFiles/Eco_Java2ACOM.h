@@ -1,16 +1,22 @@
-#include <jni.h>
-#include <ffi.h>
-
 #ifndef _Included_Eco_Java2ACOM
 #define _Included_Eco_Java2ACOM
+#include <jni.h>
+#include <ffi.h>
 #include "IEcoBase1.h"
-#include "IEcoEnumConnections.h"
+#include "IEcoMemoryAllocator1.h"
+#include "IEcoTypeLib1.h"
+#include "IEcoList1.h"
 
-void setPointerToInterface(JNIEnv* env, jobject iUnk, void* pv);
-void* getPointerToInterface(JNIEnv* env, jobject iUnk);
-void getUGUID(JNIEnv* env, jobject uguidObj, UGUID* result);
-void setUGUID(JNIEnv* env, jobject uguidObj, UGUID* uguid);
-void getCharArray(JNIEnv* env, jstring str, char_t** result);
-void getObjectClassName(JNIEnv* env, jobject obj, char_t** result);
-void getClassName(JNIEnv* env, jclass classObj, char_t** result);
+IEcoMemoryAllocator1*  g_pIMem;
+IEcoTypeLib1* g_pITypeLib;
+IEcoList1* g_pIDescCacheList;
+
+typedef struct EcoDescCacheEntry {
+    UGUID riid;
+    IEcoInterfaceDirectory1* pIDirectory;
+    IEcoInterfaceDescriptor1* pIDesc;
+} EcoDescCacheEntry;
+
+void SetPointerToInterface(JNIEnv* env, jobject iUnk, void* pv);
+void* GetPointerToInterface(JNIEnv* env, jobject iUnk);
 #endif

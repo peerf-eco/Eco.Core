@@ -24,9 +24,14 @@
 #include "IdEcoInterfaceBus1.h"
 #include "IdEcoFileSystemManagement1.h"
 #include "IdEcoTypeLib1.h"
+#include "IdEcoList1.h"
+#include "IEcoTest1.h"
 
 #include "EcoTypeLib1Common.h"
+#include "EcoTypeLib1InterfaceBus1.h"
 #include "EcoTypeLib1Calculator.h"
+#include "EcoTypeLib1List1.h"
+#include "EcoTypeLib1Test1.h"
 
 /*
  *
@@ -60,6 +65,8 @@ int16_t EcoMain(IEcoUnknown* pIUnk) {
     /* Registration of static components in static-link mode */
     result = pIBus->pVTbl->RegisterComponent(pIBus, &CID_EcoTypeLib1, (IEcoUnknown*)GetIEcoComponentFactoryPtr_8039E233E9A34D43BAF7833001434A0B);
     if (result != 0) goto Release;
+    result = pIBus->pVTbl->RegisterComponent(pIBus, &CID_EcoList1, (IEcoUnknown*)GetIEcoComponentFactoryPtr_53884AFC93C448ECAA929C8D3A562281);
+    if (result != 0) goto Release;
 #endif
 
     /* Getting the memory management interface */
@@ -71,12 +78,18 @@ int16_t EcoMain(IEcoUnknown* pIUnk) {
     if (result != 0 || pTypeLib == NULL) goto Release;
 
     /* Write one `.etl` per supported interface */
+    SaveTypeLib_IEcoInterfaceBus1(pTypeLib);
     SaveTypeLib_IEcoCalculatorX(pTypeLib);
     SaveTypeLib_IEcoCalculatorY(pTypeLib);
+    SaveTypeLib_IEcoList1(pTypeLib);
+    SaveTypeLib_IEcoTest1(pTypeLib);
 
     /* Smoke check */
+    LoadAndInspect(pTypeLib, &IID_IEcoInterfaceBus1);
     LoadAndInspect(pTypeLib, &IID_IEcoCalculatorX);
     LoadAndInspect(pTypeLib, &IID_IEcoCalculatorY);
+    LoadAndInspect(pTypeLib, &IID_IEcoList1);
+    LoadAndInspect(pTypeLib, &IID_IEcoTest1);
 
 Release:
 

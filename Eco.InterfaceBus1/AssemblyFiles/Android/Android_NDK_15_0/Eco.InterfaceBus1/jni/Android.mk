@@ -1,0 +1,55 @@
+LOCAL_PATH:= $(call my-dir)
+
+ifeq ($(TARGET_ARCH_ABI),armeabi)
+  ARCH_TARGET := ECO_ARM
+endif
+ifeq ($(TARGET_ARCH_ABI),armeabi-v7a)
+  ARCH_TARGET := ECO_AARCH32
+endif
+ifeq ($(TARGET_ARCH_ABI),arm64-v8a)
+  ARCH_TARGET := ECO_AARCH64
+endif
+ifeq ($(TARGET_ARCH_ABI),mips)
+  ARCH_TARGET := ECO_MIPS
+endif
+ifeq ($(TARGET_ARCH_ABI),mips64)
+  ARCH_TARGET := ECO_MIPS64
+endif
+ifeq ($(TARGET_ARCH_ABI),x86)
+  ARCH_TARGET := ECO_X86_32
+endif
+ifeq ($(TARGET_ARCH_ABI),x86_64)
+  ARCH_TARGET := ECO_X86_64
+endif
+
+#
+# Eco.InterfaceBus1
+#
+include $(CLEAR_VARS)
+
+LOCAL_C_INCLUDES := $(ECO_FRAMEWORK)/Eco.Core1/SharedFiles
+LOCAL_C_INCLUDES += $(ECO_FRAMEWORK)/Eco.System1/SharedFiles
+LOCAL_C_INCLUDES += $(ECO_FRAMEWORK)/Eco.MemoryManager1/SharedFiles
+LOCAL_C_INCLUDES += $(LOCAL_PATH)/../../../../../HeaderFiles
+LOCAL_C_INCLUDES += $(LOCAL_PATH)/../../../../../SharedFiles
+TARGET_PLATFORM := android-15
+TARGET_OUT := $(LOCAL_PATH)/../../../../../BuildFiles/Android/$(TARGET_ARCH_ABI)/$(CONFIGURATION)
+LOCAL_SRC_FILES := ../../../../../SourceFiles/CEcoInterfaceBus1.c \
+../../../../../SourceFiles/CEcoInterfaceBus1Factory.c
+
+ifeq ($(TARGET_LINK),0)
+
+LOCAL_MODULE := lib00000000000000000000000042757331
+LOCAL_CFLAGS := -std=c99 -DECO_LIB  -DECO_ANDROID -D__ANDROID__ -DECO_MEM_EXT -DECO_FILE_EXT -DECO_NET_EXT -DECO_ERR_EXT -D$(ARCH_TARGET)
+
+include $(BUILD_STATIC_LIBRARY)
+
+else
+
+LOCAL_MODULE := 00000000000000000000000042757331
+LOCAL_CFLAGS := -std=c99 -DECO_LIB -DECO_ANDROID -D__ANDROID__ -DECO_MEM_EXT -DECO_FILE_EXT -DECO_NET_EXT -DECO_ERR_EXT -D$(ARCH_TARGET)
+LOCAL_LDLIBS := -latomic -landroid 
+
+include $(BUILD_SHARED_LIBRARY)
+
+endif
